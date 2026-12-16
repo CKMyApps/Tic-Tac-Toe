@@ -34,4 +34,7 @@ for(const button of document.querySelectorAll('[data-page]'))button.addEventList
 for(const button of document.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>{mode=button.dataset.mode;for(const b of document.querySelectorAll('[data-mode]')){b.classList.toggle('selected',b===button);b.textContent=(b===button?'◉ ':'○ ')+(b.dataset.mode==='cpu'?'VS COMPUTER':'TWO PLAYERS (SAME DEVICE)')}$('difficulty-control').classList.toggle('hidden',mode==='two');fx('menu')});
 $('start').addEventListener('click',()=>start(mode));$('again').addEventListener('click',()=>{resetRound();fx('menu')});$('change').addEventListener('click',()=>setPage('new'));$('reset-score').addEventListener('click',()=>{scores={X:0,O:0,D:0};resetRound();fx('menu')});$('level').addEventListener('click',toggleLevel);$('settings-level').addEventListener('click',toggleLevel);$('sound').addEventListener('click',()=>{sound=!sound;localStorage.setItem('ttt-sound',sound?'on':'off');$('sound').textContent=sound?'ON':'OFF';$('sound').setAttribute('aria-pressed',String(sound));fx('menu')});document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9'&&!$('page-game').classList.contains('hidden'))play(Number(e.key)-1)});$('sound').textContent=sound?'ON':'OFF';$('sound').setAttribute('aria-pressed',String(sound));updateLevel();render();
 })();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9d9104cbb1cb4f1a93ffa1e0dade2a8f"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>
