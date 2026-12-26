@@ -85,4 +85,14 @@ $('start').addEventListener('click',()=>start(mode));$('again').addEventListener
 </script><!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9d9104cbb1cb4f1a93ffa1e0dade2a8f"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>
+/* CK My Apps — site-scoped progressive web app registration */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(() => {
+      // The standard web app remains available if installation is unsupported.
+    });
+  });
+}
+</script>
 </body></html>
